@@ -6,7 +6,6 @@ Everything goes into a single Bricks **Code** element on a new WordPress page. T
 |---|---|
 | `1-php-html.php` | Code element → **PHP & HTML** panel |
 | `2-css.css` | Code element → **CSS** panel |
-| `3-javascript.js` | Code element → **JavaScript** panel |
 | `4-site-wide-menu-css.css` | Bricks → Settings → Custom code → **Custom CSS** |
 | `images/` | WordPress **Media Library** |
 
@@ -22,7 +21,7 @@ Everything goes into a single Bricks **Code** element on a new WordPress page. T
 ## 3. Add the Code element
 1. Add a **Code** element. Put it straight on the page (not inside a Section) if you can.
    If Bricks puts it inside a Section/Container: give the Section **padding 0**, and the Container **width 100%**, **max-width none**, **padding 0**. Otherwise the coloured backgrounds won't run edge to edge.
-2. Paste the three files into the matching panels (PHP & HTML, CSS, JavaScript).
+2. Paste the two files into the matching panels (PHP & HTML, CSS). The JavaScript panel stays empty; if you used it for the old offer strip script, clear it.
 3. Check the two settings at the top of the PHP & HTML panel:
    - `$wasc_img_folder`: the uploads folder from step 1.
    - `$wasc_to`: the email address that receives the enquiries. It's set to `sales@topvending.co.za`, the same inbox as the Enquire Now form.
@@ -39,11 +38,10 @@ Everything goes into a single Bricks **Code** element on a new WordPress page. T
 
 ## 5. Test
 - Submit the form once and check the email arrives at sales@topvending.co.za. It goes through WP Mail SMTP like the other forms, and shows in **WP Mail Logging → Email Log** with the subject *Water@School is Cool: Free Assessment request from [school]*. These enquiries arrive by email only; they don't appear under **Bricks → Form submissions**.
-- Click every **Book A Free Assessment** link (green strip, hero button): they should jump to the form.
+- Click every **Book A Free Assessment** link (hero button): they should jump to the form.
 - Check the page on a phone.
 
 ## Notes
-- The green offer strip disappears by itself after **30 November 2026**.
 - The Terms & Conditions block is part of the page. The site footer supplies the © copyright bar, so it isn't included here.
 - `wateratschooliscool.co.za` should 301-redirect to `https://topcoolers.co.za/wateratschool/` (see `../campaign-domain-redirect/.htaccess`).
 - These files are generated from `../index.html` by `build_bricks.py` (`python3 build_bricks.py ..`). Edit `index.html` and re-run it rather than editing the files by hand.

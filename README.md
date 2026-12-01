@@ -42,6 +42,5 @@ It runs as a standalone site on Vercel at **wateratschooliscool.co.za** (the add
 ## Checks before going live
 
 - **Enquiry form:** submit it once on the live site and confirm the email reaches sales@topvending.co.za (subject: *Water@School is Cool: Free Assessment request from [school]*), and that it appears in the Sheet if you use it. If a route fails, the reason is in Vercel → Logs (`Enquiry not sent via …`); the visitor only sees an error if every route failed.
-- **Offer strip:** the green "Install Now, Pay Nothing Until 2027!" strip removes itself automatically after 30 November 2026 (SAST).
 - **Main menu links:** the logo goes to https://topcoolers.co.za/; Why Us, Our Clients and Our Range go to `#why-us`, `#clients` and `#range` on the topcoolers.co.za homepage. Update them if those sections are renamed.
 - **Images:** the assets were cut from the mockup PDF. Replace them with the original files if you have them for sharper results.

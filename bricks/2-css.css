@@ -16,17 +16,13 @@
 .wasc .wasc-thanks h3 { font-size: 22px; font-weight: 700; color: #1C618E; line-height: 1.3; }
 .wasc .wasc-thanks p { margin-top: 10px; }
 
-.wasc { --navy: #1C618E; --mid-blue: #2A8FCF; --sky: #1FC2F4; --body: #363636; --grey-bg: #F5F5F5; --offer-bg: #C9F5D3; --offer-text: #0B5D33; --footer: #212121; --line: #E0E0E0; --card-line: #CDEEFC; --card-shadow: #D2ECF4; --check: #00B38F; --muted: #616161; }
+.wasc { --navy: #1C618E; --mid-blue: #2A8FCF; --sky: #1FC2F4; --body: #363636; --grey-bg: #F5F5F5; --offer-text: #0B5D33; --footer: #212121; --line: #E0E0E0; --card-line: #CDEEFC; --card-shadow: #D2ECF4; --check: #00B38F; --muted: #616161; }
 .wasc, .wasc *, .wasc *::before, .wasc *::after { box-sizing: border-box; }
 .wasc img { max-width: 100%; height: auto; display: block; }
 .wasc h1, .wasc h2, .wasc h3, .wasc h4, .wasc p { margin: 0; }
 .wasc a { color: inherit; }
 .wasc .wasc-container { width: 100%; max-width: 1248px; margin: 0 auto; padding: 0 24px; }
-.wasc .wasc-offer-strip { background: var(--offer-bg); color: var(--offer-text); text-align: center; padding: 12px 24px; font-size: 16px; line-height: 26px; }
-.wasc .wasc-offer-strip strong { font-weight: 600; }
-.wasc .wasc-offer-strip a { display: inline-block; font-weight: 600; color: var(--offer-text); text-decoration: underline; }
-.wasc .wasc-offer-strip .wasc-offer-ends { font-weight: 400; }
-.wasc .wasc-hero { padding: 136px 0 138px; }
+.wasc .wasc-hero { padding: 80px 0 104px; }
 .wasc .wasc-hero-grid { display: grid; grid-template-columns: 600px 1fr; gap: 60px; align-items: center; max-width: 1248px; margin: 0 auto; padding: 0 24px; }
 .wasc .wasc-hero-logo { text-align: center; }
 .wasc .wasc-hero-logo img { width: 544px; margin: 0 auto; }
@@ -122,10 +118,6 @@
 
 @media (max-width: 767px) {
   .wasc .wasc-container { padding: 0 24px; }
-  .wasc .wasc-offer-strip { padding: 14px 24px 12px; font-size: 15px; line-height: 23px; }
-  .wasc .wasc-offer-strip strong { font-size: 16px; }
-  .wasc .wasc-offer-strip .wasc-offer-ends { display: none; }
-  .wasc .wasc-offer-strip a { font-weight: 400; display: block; }
   .wasc .wasc-hero { padding: 40px 0 46px; }
   .wasc .wasc-hero-grid { grid-template-columns: 1fr; gap: 26px; padding: 0 24px; }
   .wasc .wasc-hero-logo img { width: 250px; }
