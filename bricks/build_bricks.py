@@ -73,7 +73,7 @@ css_out = base + '\n' + '\n\n'.join(p for p in pieces if p.strip()) + '\n'
 open(os.path.join(out, '2-css.css'), 'w', encoding='utf-8').write(css_out)
 
 # ---------- HTML / PHP ----------
-body = src[src.index('<div class="offer-strip"'):src.index('<div class="copyright">')]
+body = src[src.index('<main>'):src.index('<div class="copyright">')]
 body = body.replace('<main>\n', '').replace('</main>\n', '').replace('<footer>\n', '')
 body = re.sub(r'\s*<!--.*?-->', '', body, flags=re.S)
 body = body.rstrip()
@@ -82,14 +82,7 @@ def rename(m):
     toks = [t if t in DROP else 'wasc-' + t for t in m.group(1).split()]
     return 'class="' + ' '.join(toks) + '"'
 body = re.sub(r'class="([^"]+)"', rename, body)
-body = body.replace('id="offer-strip"', 'id="wasc-offer-strip"')
 body = re.sub(r'src="assets/([^"]+)"', r'src="<?= $u ?>wasc-\1"', body)
-
-# offer strip: server-side expiry
-body = body.replace('<div class="wasc-offer-strip" id="wasc-offer-strip">',
-                    '<?php if ( time() < $wasc_offer_ends ) : ?>\n<div class="wasc-offer-strip" id="wasc-offer-strip">', 1)
-i = body.index('id="wasc-offer-strip"'); j = body.index('</div>', i) + len('</div>')
-body = body[:j] + '\n<?php endif; ?>' + body[j:]
 
 # replace the static form with the working PHP form
 fs = body.index('<form'); fe = body.index('</form>') + len('</form>')
@@ -129,7 +122,6 @@ $wasc_to = 'sales@topvending.co.za';
 /* ----------------------------------------------------------------- */
 
 $u               = esc_url( $wasc_img_folder );
-$wasc_offer_ends = strtotime( '2026-12-01 00:00:00 +02:00' ); // green offer strip disappears after 30 November 2026
 $wasc_learners   = array( '0-300', '301-700', '701-1 200', '1 200+' );
 $wasc_fields     = array(
 	'first_name'         => 'First Name',
@@ -181,13 +173,4 @@ if ( 'POST' === $_SERVER['REQUEST_METHOD'] && isset( $_POST['wasc_enquiry'] ) ) 
 html_out = php + body + '\n</div>\n'
 open(os.path.join(out, '1-php-html.php'), 'w', encoding='utf-8').write(html_out)
 
-js = """// Hides the green offer strip after 30 November 2026 (SA time), even if the page is served from cache.
-document.addEventListener('DOMContentLoaded', function () {
-  if (Date.now() >= Date.parse('2026-12-01T00:00:00+02:00')) {
-    var strip = document.getElementById('wasc-offer-strip');
-    if (strip) strip.remove();
-  }
-});
-"""
-open(os.path.join(out, '3-javascript.js'), 'w', encoding='utf-8').write(js)
 print('ok')

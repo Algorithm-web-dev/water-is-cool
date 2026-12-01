@@ -7,7 +7,6 @@ $wasc_to = 'sales@topvending.co.za';
 /* ----------------------------------------------------------------- */
 
 $u               = esc_url( $wasc_img_folder );
-$wasc_offer_ends = strtotime( '2026-12-01 00:00:00 +02:00' ); // green offer strip disappears after 30 November 2026
 $wasc_learners   = array( '0-300', '301-700', '701-1 200', '1 200+' );
 $wasc_fields     = array(
 	'first_name'         => 'First Name',
@@ -55,14 +54,7 @@ if ( 'POST' === $_SERVER['REQUEST_METHOD'] && isset( $_POST['wasc_enquiry'] ) ) 
 }
 ?>
 <div class="wasc">
-<?php if ( time() < $wasc_offer_ends ) : ?>
-<div class="wasc-offer-strip" id="wasc-offer-strip">
-  <strong>Install Now, Pay Nothing Until 2027!</strong> <span class="wasc-offer-ends">Offer ends 30 November.</span><br>
-  <a href="#book-assessment">Book A Free Assessment</a>
-</div>
-<?php endif; ?>
-
-  <section class="wasc-hero">
+<section class="wasc-hero">
     <div class="wasc-hero-grid">
       <div class="wasc-hero-logo">
         <img src="<?= $u ?>wasc-water-at-school-is-cool-logo.png" alt="Water@School is Cool" width="548" height="355">
